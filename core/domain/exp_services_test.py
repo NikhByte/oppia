@@ -1698,8 +1698,10 @@ class ExplorationCreateAndDeleteUnitTests(ExplorationServicesUnitTests):
         self.process_and_flush_pending_tasks()
         summary = exp_fetchers.get_exploration_summary_by_id(exp_id)
         self.assertEqual(summary.title, 'Updated Title')
-        # Updated expectation: the version increases by 2.
-        self.assertEqual(summary.version, initial_version + 2)
+        # The summary version should match the new exploration version.
+        exploration = exp_fetchers.get_exploration_by_id(exp_id)
+        self.assertEqual(summary.version, initial_version + 1)
+        self.assertEqual(summary.version, exploration.version)
 
     def test_exp_summary_model_after_reversion(self) -> None:
         """Test that ExpSummaryModel reflects the reverted state after

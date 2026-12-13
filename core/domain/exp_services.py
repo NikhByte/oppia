@@ -2324,7 +2324,6 @@ def compute_models_to_put_when_saving_new_exp_version(
         skip_exploration_model_last_updated=True,
     )
     exp_summary.add_contribution_by_user(committer_id)
-    exp_summary.version += 1
     updated_exp_summary_model: exp_models.ExpSummaryModel = (
         populate_exp_summary_model_fields(exp_summary_model, exp_summary)
     )
